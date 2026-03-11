@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kartuu 🎉</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, sans-serif;
+text-align:center;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:white;
+overflow:hidden;
+transition:2s;
+}
+
+.container{
+padding:40px 20px;
+max-width:500px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:2.2rem;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 20px yellow;}
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:25px;
+border-radius:20px;
+backdrop-filter: blur(10px);
+margin-top:20px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+background:white;
+color:#ff4b7d;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+/* cake */
+
+.cake{
+margin:30px auto;
+width:120px;
+position:relative;
+transition:1s;
+}
+
+.layer{
+height:30px;
+background:#ff7aa2;
+border-radius:10px;
+margin:5px 0;
+}
+
+.candle{
+width:10px;
+height:40px;
+background:white;
+margin:auto;
+position:relative;
+}
+
+.flame{
+width:12px;
+height:12px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-12px;
+left:-1px;
+animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1);}
+to{transform:scale(1.3);}
+}
+
+/* countdown */
+
+#countdown{
+font-size:60px;
+display:none;
+margin:20px;
+}
+
+/* fireworks hearts */
+
+.firework{
+position:fixed;
+font-size:30px;
+animation:boom 1.5s linear forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(0)}
+100%{transform:scale(3);opacity:0}
+}
+
+/* stars */
+
+.star{
+position:fixed;
+background:white;
+width:2px;
+height:2px;
+border-radius:50%;
+}
+
+/* slideshow */
+
+#slideshow{
+display:none;
+margin-top:20px;
+}
+
+#slideshow img{
+width:200px;
+border-radius:15px;
+}
+
+/* final note */
+
+#finalNote{
+display:none;
+margin-top:25px;
+font-size:18px;
+}
+
+@media(max-width:600px){
+h1{font-size:1.8rem;}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<audio id="song" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b4d5f4f03.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday my fav person since 6 years 🎂💕</h1>
+
+<div class="cake" id="cake">
+<div class="layer"></div>
+<div class="layer"></div>
+<div class="layer"></div>
+<div class="candle">
+<div class="flame"></div>
+</div>
+</div>
+
+<div id="countdown">5</div>
+
+<div class="card">
+
+<p>
+Today is special because it's the day someone amazing was born! 🌸  
+</p>
+
+<p>
+Dear Kartuu.....💖,  
+I just wanted to wish you a very happy birthday.  
+You are a really kind and wonderful person and I hope this year brings you lots of happiness, success, and smiles. ✨
+ WISHING YOU THE HAPPIEST OF BIRTHDAYS/I HOPE YOUR DAY IS AS AMAZING AS Y0U ARE......💕
+</p>
+
+<p>
+Enjoy your day and keep shining! 🌟
+</p>
+
+<p>
+– From someone who wishes you the best 😊
+</p>
+
+<button onclick="showMessage()">Click for a Surprise 🎉</button>
+
+<p id="extra" style="display:none; margin-top:15px;">
+May all your dreams come true this year! 💫
+</p>
+
+</div>
+
+<div id="slideshow">
+<img id="slideImg" src="photo1.jpg">
+</div>
+
+<div id="finalNote">
+✨ One last message ✨  
+<br><br>
+Kartuu, I just wanted to make something special for your birthday.  
+You are an amazing person and I truly hope your life is full of happiness and success.  
+Thank you for being part of my life for the past 6 years.  
+Happy Birthday again 🎂💖 and I JUST WANNA SAY YOU THAT 
+  MALA MAHIT HAI TULA RELATION SHIPS MADHI KAI INTREST NAHI PAN ME TULA GURANTEE DIU SHAKTU KE JAR TU MAJHA BAR 
+  RELATIONSHIP MADHI AALAUNN ME LAII ZAPIL TULA ME TULA LAI LOYALTY DILLL TULA KHARA WATAL 
+  LAI CHANGLA WATAL TU RELATIONSHIP MADHI AALUN MAJHA BAR I HOPE TULA samjal me kai mantuii..... plzz.. samajhhh
+  majhi feelings ani acccept kar plzz.....
+</div>
+
+</div>
+
+<script>
+
+/* surprise */
+
+function showMessage(){
+
+document.getElementById("extra").style.display="block"
+document.getElementById("song").play()
+
+let count=5
+let cd=document.getElementById("countdown")
+
+cd.style.display="block"
+cd.innerHTML=count
+
+let timer=setInterval(()=>{
+
+count--
+cd.innerHTML=count
+
+if(count==0){
+
+clearInterval(timer)
+cd.innerHTML="🎂"
+
+cutCake()
+
+}
+
+},1000)
+
+}
+
+/* cake cut */
+
+function cutCake(){
+
+document.getElementById("cake").style.transform="rotate(-8deg)"
+
+heartFireworks()
+
+startNightSky()
+
+startSlideshow()
+
+}
+
+/* heart fireworks */
+
+function heartFireworks(){
+
+for(let i=0;i<25;i++){
+
+let h=document.createElement("div")
+
+h.className="firework"
+
+h.innerHTML="💖"
+
+h.style.left=Math.random()*100+"vw"
+h.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),1500)
+
+}
+
+}
+
+/* night sky */
+
+function startNightSky(){
+
+document.body.style.background="black"
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div")
+
+star.className="star"
+
+star.style.left=Math.random()*100+"vw"
+star.style.top=Math.random()*100+"vh"
+
+document.body.appendChild(star)
+
+}
+
+}
+
+/* slideshow */
+
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg"]
+let index=0
+
+function startSlideshow(){
+
+document.getElementById("slideshow").style.display="block"
+
+setInterval(()=>{
+
+index=(index+1)%photos.length
+document.getElementById("slideImg").src=photos[index]
+
+},2000)
+
+setTimeout(()=>{
+
+document.getElementById("finalNote").style.display="block"
+
+},8000)
+
+}
+
+/* confetti */
+
+const canvas=document.getElementById("confetti")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let pieces=[]
+
+for(let i=0;i<150;i++){
+
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2,
+d:Math.random()*150,
+color:`hsl(${Math.random()*360},70%,60%)`
+})
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+for(let i=0;i<pieces.length;i++){
+
+let p=pieces[i]
+
+ctx.beginPath()
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+ctx.fillStyle=p.color
+ctx.fill()
+
+}
+
+update()
+
+}
+
+let angle=0
+
+function update(){
+
+angle+=0.01
+
+for(let i=0;i<pieces.length;i++){
+
+let p=pieces[i]
+
+p.y+=Math.cos(angle+p.d)+1+p.r/2
+p.x+=Math.sin(angle)
+
+if(p.y>canvas.height){
+p.y=0
+p.x=Math.random()*canvas.width
+}
+
+}
+
+}
+
+setInterval(draw,20)
+
+</script>
+
+</body>
+</html>
